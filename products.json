@@ -1,11 +1,11 @@
 {
-  "note": "Future Ancients catalog. Merch bot fills price and checkout_link (Stripe) per product Jessie approved these prices 2026-12-27 night. printify_draft_id is the unpublished Printify draft in shop 4867886. Empty checkout_link shows Opening soon.",
+  "note": "Future Ancients catalog. Merch bot fills price and checkout_link (Stripe) per product Jessie approved these prices 2026-12-27 night. printify_draft_id is the unpublished Printify draft in shop 4867886. Live Stripe checkout_link is set for the Future Ancients pieces Jessie approved. Empty checkout_link still shows Opening soon.",
   "products": [
     {
       "slot": "flagship-tee",
       "title": "Future Ancients Flagship Tee",
       "price": "$17.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/dRm3cva036gNgbL9JQeZ20H",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229261f3312e91c0a9ebd"
     },
@@ -13,7 +13,7 @@
       "slot": "witch-gear-hoodie",
       "title": "Official Witch Gear Hoodie",
       "price": "$29.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/bJe14n7RV8oV9Nn4pweZ20I",
       "fulfillment": "printify",
       "printify_draft_id": "6b32292f25b9c9123401a4af"
     },
@@ -21,7 +21,7 @@
       "slot": "fortune-teller-tee",
       "title": "Fortune Teller Tee",
       "price": "$17.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/28E7sL0pt7kR0cNbRYeZ20J",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229376c54c3a7b40a1bfd"
     },
@@ -29,7 +29,7 @@
       "slot": "oracle-crewneck",
       "title": "Oracle Crewneck",
       "price": "$25.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/00wcN58VZgVr1gR9JQeZ20K",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229449ea285700404dfe6"
     },
@@ -37,7 +37,7 @@
       "slot": "i-read-cards-tote",
       "title": "I Read Cards Tote",
       "price": "$12.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/aFaeVd2xB6gN6Bb3lseZ20L",
       "fulfillment": "printify",
       "printify_draft_id": "6b322949a2207fd3ec0d5309"
     },
@@ -45,7 +45,7 @@
       "slot": "witch-gear-beanie",
       "title": "Official Witch Gear Beanie",
       "price": "$19.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/eVq00j5JN7kR1gR3lseZ20M",
       "fulfillment": "printify",
       "printify_draft_id": "6b32294ca2207fd3ec0d530a"
     },
@@ -53,7 +53,7 @@
       "slot": "ritual-candle",
       "title": "Ritual Candle",
       "price": "$14.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/28EbJ1dcf20xe3Dg8eeZ20N",
       "fulfillment": "printify",
       "printify_draft_id": "6b32294f9ea285700404dfe8"
     },
@@ -61,7 +61,7 @@
       "slot": "i-read-cards-sticker",
       "title": "I Read Cards Holo Sticker",
       "price": "$8.99",
-      "checkout_link": "",
+      "checkout_link": "https://buy.stripe.com/28EdR91txcFb6Bb1dkeZ20O",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229531f3312e91c0a9ed4"
     },
@@ -106,6 +106,54 @@
       "price": "$11.99",
       "checkout_link": "",
       "fulfillment": "printify"
+    },
+    {
+      "slot": "local-mystic-tee",
+      "title": "Local Mystic Tee",
+      "price": "$17.99",
+      "checkout_link": "https://buy.stripe.com/aFa6oH1tx20x8Jj09geZ20P",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b3235f66c54c3a7b40a273b"
+    },
+    {
+      "slot": "trust-the-deck-hoodie",
+      "title": "Trust the Deck Hoodie",
+      "price": "$29.99",
+      "checkout_link": "https://buy.stripe.com/5kQ14n6NRgVrcZz6xEeZ20Q",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32360070f646c6f80abe5a"
+    },
+    {
+      "slot": "witch-gear-crewneck",
+      "title": "Official Witch Gear Crewneck",
+      "price": "$25.99",
+      "checkout_link": "https://buy.stripe.com/7sYbJ16NRbB7gbL7BIeZ20R",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b323606598c4ede14027bd0"
+    },
+    {
+      "slot": "ask-the-cards-mug",
+      "title": "Ask the Cards Mug",
+      "price": "$6.99",
+      "checkout_link": "https://buy.stripe.com/eVqbJ14FJ20x9Nn2hoeZ20S",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32360be030c49df90a1277"
+    },
+    {
+      "slot": "oracle-zipper-pouch",
+      "title": "Oracle Zipper Pouch",
+      "price": "$8.99",
+      "checkout_link": "https://buy.stripe.com/28EeVd4FJ5cJ1gR7BIeZ20T",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32360ea2207fd3ec0d5ecd"
+    },
+    {
+      "slot": "celestial-chart-print",
+      "title": "Celestial Chart Art Print",
+      "price": "$10.99",
+      "checkout_link": "https://buy.stripe.com/5kQfZha035cJcZz4pweZ20U",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32361110bb8a1ad70e74bb"
     }
   ]
 }
