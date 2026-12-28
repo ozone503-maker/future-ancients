@@ -64,6 +64,48 @@
       "checkout_link": "",
       "fulfillment": "printify",
       "printify_draft_id": "6b3229531f3312e91c0a9ed4"
+    },
+    {
+      "slot": "tapestry-moon",
+      "title": "18. The Moon Wall Tapestry",
+      "price": "$20.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "sticker-star",
+      "title": "17. The Star Holographic Sticker",
+      "price": "$8.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "zipper-pouch",
+      "title": "Zipper Pouch, Card Back",
+      "price": "$8.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "tote-empress",
+      "title": "3. The Empress Natural Tote",
+      "price": "$12.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "candle",
+      "title": "Scented Soy Candle, Card Back",
+      "price": "$14.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
+    },
+    {
+      "slot": "journal",
+      "title": "Matte Hardcover Journal, Card Back",
+      "price": "$11.99",
+      "checkout_link": "",
+      "fulfillment": "printify"
     }
   ]
 }

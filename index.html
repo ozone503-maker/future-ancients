@@ -25,7 +25,7 @@ linear-gradient(180deg,#1b0a26,var(--velvet))}
 radial-gradient(420px 300px at 12% 92%,rgba(255,179,71,.22),transparent 70%),
 radial-gradient(380px 260px at 92% 70%,rgba(255,179,71,.16),transparent 70%);animation:flicker 3.2s infinite}
 @keyframes flicker{0%,100%{opacity:1}22%{opacity:.82}25%{opacity:.95}61%{opacity:.78}64%{opacity:1}}
-.smoke{position:fixed;z-index:-1;pointer-events:none;width:120vw;height:60vh;left:-10vw;filter:blur(40px);opacity:.28;
+.smoke{position:fixed;z-index:-1;pointer-events:none;width:120vw;height:60vh;left:-10vw;opacity:.22;
 background:radial-gradient(closest-side,rgba(203,184,230,.55),transparent),radial-gradient(closest-side at 70% 40%,rgba(203,184,230,.35),transparent)}
 .smoke.a{top:10vh;animation:drift 26s ease-in-out infinite alternate}
 .smoke.b{top:50vh;animation:drift 34s ease-in-out infinite alternate-reverse;opacity:.2}
@@ -96,6 +96,16 @@ clip-path:polygon(10px 0,100% 0,100% 100%,10px 100%,0 50%)}
 .item h3{font:800 14.5px Inter,sans-serif;margin:10px 0 2px;line-height:1.25}
 .item p{margin:0 0 8px;color:var(--muted);font-size:12.5px;line-height:1.35;flex:1}
 .mini{white-space:nowrap;appearance:none;border:0;border-radius:999px;padding:9px 12px;font:800 12.5px Inter,sans-serif;background:var(--magenta);color:#fff;cursor:pointer;margin-bottom:12px;align-self:flex-start}
+.mock{position:relative;width:78%;height:78%}
+.mock svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.5))}
+.mock .on{position:absolute;object-fit:cover;border-radius:3px}
+.m-sticker img{position:absolute;left:24%;top:6%;width:52%;border:5px solid #fff;border-radius:12px;transform:rotate(-8deg);box-shadow:0 10px 20px rgba(0,0,0,.5)}
+.m-sticker .holo{position:absolute;left:24%;top:6%;width:52%;height:88%;border-radius:12px;transform:rotate(-8deg);opacity:.3;
+background:linear-gradient(115deg,transparent 30%,#7fffe9 42%,#ff9de0 50%,#fff59b 58%,transparent 70%);background-size:250% 100%;animation:holo 3.5s linear infinite}
+@keyframes holo{from{background-position:120% 0}to{background-position:-120% 0}}
+.m-tapestry .rod{position:absolute;left:12%;right:12%;top:3%;height:4px;background:#c9a56a;border-radius:2px}
+.m-tapestry img{position:absolute;left:18%;top:5%;width:64%;height:92%;object-fit:cover;object-position:50% 30%;box-shadow:0 14px 24px rgba(0,0,0,.55)}
+.rdnote{margin:-2px 0 4px;font:700 21px Caveat,cursive;color:var(--smoke)}
 .mini:disabled{background:rgba(251,241,222,.12);color:var(--muted);cursor:default}
 
 /* staff */
@@ -143,6 +153,10 @@ background:radial-gradient(circle at 50% 60%,rgba(143,240,226,.35),transparent 5
 
   <div class="sechead"><h2>On the shelves</h2><span class="count" id="count"></span></div>
   <div class="shelves" id="shelves"></div>
+
+  <div class="sechead"><h2>From Rosemary's deck</h2><span class="count" id="rdCount"></span></div>
+  <p class="rdnote">Designs from Rosemary's Fruity Puppy Tarot next door, the card art exactly as painted.</p>
+  <div class="shelves" id="rdShelves"></div>
 
   <div class="sechead"><h2>Behind the counter</h2><span class="count">the staff</span></div>
   <div class="staff">
@@ -211,10 +225,35 @@ beanie:`<svg viewBox="0 0 200 200"><circle cx="100" cy="42" r="14" fill="rgba(23
 candle:`<svg viewBox="0 0 200 200"><path d="M100 22q14 18 0 34q-14-16 0-34z" fill="#ffb347" style="filter:drop-shadow(0 0 10px #ffb347)"/><path d="M100 56v10" stroke="#ddd" stroke-width="2"/><path d="M62 66h76v112q0 8-8 8H70q-8 0-8-8z" fill="rgba(233,180,76,.08)" stroke="${G}" stroke-width="3"/><path d="M80 100h40M80 150h40" stroke="${G}" stroke-width="2"/><circle cx="100" cy="125" r="12" fill="none" stroke="#ffd88a" stroke-width="2.5"/></svg>`,
 sticker:`<svg viewBox="0 0 200 200"><defs><linearGradient id="h" x1="0" x2="1"><stop offset="0" stop-color="#8ff0e2"/><stop offset=".5" stop-color="#ff9de0"/><stop offset="1" stop-color="#fff59b"/></linearGradient></defs><circle cx="100" cy="100" r="70" fill="url(#h)" opacity=".85" stroke="#fff" stroke-width="6"/><text x="100" y="96" text-anchor="middle" font-family="Shrikhand" font-size="24" fill="#2b0f3d">I read</text><text x="100" y="126" text-anchor="middle" font-family="Shrikhand" font-size="24" fill="#2b0f3d">cards</text></svg>`};
 
+const RD_PRICE={'tapestry-moon':'$20.99','sticker-star':'$8.99','candle':'$14.99','tote-empress':'$12.99','journal':'$11.99','zipper-pouch':'$8.99'};
 const TITLES={"flagship-tee": "Future Ancients Flagship Tee", "witch-gear-hoodie": "Official Witch Gear Hoodie", "fortune-teller-tee": "Fortune Teller Tee", "oracle-crewneck": "Oracle Crewneck", "i-read-cards-tote": "I Read Cards Tote", "witch-gear-beanie": "Official Witch Gear Beanie", "ritual-candle": "Ritual Candle", "i-read-cards-sticker": "I Read Cards Holo Sticker"};
-function fallbackProducts(){return Object.keys(LIST_PRICE).map(slot=>({slot,title:TITLES[slot]}))}
+function fallbackProducts(){return Object.keys(LIST_PRICE).map(slot=>({slot,title:TITLES[slot]})).concat(Object.keys(RD_PRICE).map(slot=>({slot})))}
 function money(p){return p.price?(String(p.price).startsWith('$')?p.price:'$'+p.price):''}
-function render(products){
+/* Pieces from Rosemary's deck: real colors, the exact card art from rosemary-tarot/cards (copied into art/rosemary/). */
+const MSVG={
+tee:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M62 32 86 22q14 14 28 0l24 10 36 26-18 28-16-8v104H60V78l-16 8-18-28z"/></svg>',
+hoodie:'<svg viewBox="0 0 200 200"><path fill="#f4efe8" d="M64 40q8-28 36-28t36 28l36 22-12 60-14-4v66H54v-66l-14 4-12-60z"/></svg>',
+tote:'<svg viewBox="0 0 200 200"><path d="M76 72q0-46 24-46t24 46" stroke="#cdb48a" stroke-width="7" fill="none"/><path fill="#efe2c6" d="M46 70h108l8 116H38z"/></svg>',
+candle:'<svg viewBox="0 0 200 200"><rect x="58" y="40" width="84" height="20" rx="4" fill="#1a1a1a"/><path fill="#c8761e" d="M62 58h76v118q0 10-10 10H72q-10 0-10-10z"/><path fill="rgba(255,220,150,.35)" d="M68 64h10v112h-10z"/></svg>',
+journal:'<svg viewBox="0 0 200 200"><rect x="52" y="24" width="104" height="156" rx="6" fill="#1c0f2e"/><rect x="52" y="24" width="12" height="156" fill="#120a1d"/></svg>',
+pouch:'<svg viewBox="0 0 200 200"><rect x="30" y="56" width="140" height="100" rx="14" fill="#f4efe8"/><path d="M38 64h124" stroke="#999" stroke-width="3" stroke-dasharray="4 3"/><circle cx="160" cy="64" r="6" fill="#c9a56a"/></svg>'};
+const MON={tee:[36,26,28,40],hoodie:[34,34,32,46],tote:[33,42,34,44],candle:[38,40,24,36],journal:[34,17,56,72],pouch:[40,36,20,30]};
+function mock(kind,src){
+  if(kind==='sticker')return `<div class="mock m-sticker"><img src="${src}" alt=""><div class="holo"></div></div>`;
+  if(kind==='tapestry')return `<div class="mock m-tapestry"><div class="rod"></div><img src="${src}" alt=""></div>`;
+  const [l,t,w,h]=MON[kind];
+  return `<div class="mock">${MSVG[kind]}<img class="on" src="${src}" alt="" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"></div>`;
+}
+const RD={
+'tapestry-moon':['tapestry','art/rosemary/18.webp','The Moon Tapestry','26 x 36 wall hanging. Vidu under the moon.'],
+'sticker-star':['sticker','art/rosemary/17.webp','The Star Holo Sticker','Die cut holographic. ShockBot, 4, 5 or 6 in.'],
+'candle':['candle','art/rosemary/back.webp','Card Back Candle','Scented soy, 9 oz amber jar, Fruity Puppy card back label.'],
+'tote-empress':['tote','art/rosemary/03.webp','The Empress Tote','Natural tote, Ipo under the fruit trees.'],
+'journal':['journal','art/rosemary/back.webp','Reading Journal','Matte hardcover. Write down what the cards said.'],
+'zipper-pouch':['pouch','art/rosemary/back.webp','Deck Pouch','Zipper pouch that fits a deck. Card back print.']};
+function render(all){
+  const rdP=all.filter(p=>RD[p.slot]).map(p=>({...p,shown:money(p)||RD_PRICE[p.slot]||''}));
+  const products=all.filter(p=>!RD[p.slot]);
   const priced=products.map(p=>({...p,shown:money(p)||LIST_PRICE[p.slot]||''}));
   const hero=priced.find(p=>p.slot==='witch-gear-hoodie')||priced[0];
   const [k]=COPY[hero.slot]||['tee'];
@@ -234,7 +273,15 @@ function render(products){
     <h3>${p.title}</h3><p>${line}</p>
     <button class="mini" data-buy="${p.slot}" disabled>Soon</button>
    </article>`}).join('');
-  priced.forEach(p=>{if(!p.checkout_link)return;document.querySelectorAll(`[data-buy="${p.slot}"]`).forEach(b=>{
+  document.getElementById('rdCount').textContent=rdP.length+' pieces';
+  document.getElementById('rdShelves').innerHTML=rdP.map(p=>{const [kind,img,name,line]=RD[p.slot];return `
+   <article class="item" data-merch-slot="${p.slot}">
+    <span class="pricetag">${p.shown}</span>
+    <div class="stage" data-art="art/${p.slot}.webp">${mock(kind,img)}</div>
+    <h3>${name}</h3><p>${line}</p>
+    <button class="mini" data-buy="${p.slot}" disabled>Soon</button>
+   </article>`}).join('');
+  priced.concat(rdP).forEach(p=>{if(!p.checkout_link)return;document.querySelectorAll(`[data-buy="${p.slot}"]`).forEach(b=>{
     b.disabled=false;b.textContent=b.classList.contains('gold')?`Buy ${p.shown}`:'Buy';b.onclick=()=>{location.href=p.checkout_link;};});});
   /* Real product photos: drop art/<slot>.webp and it replaces the line drawing on its own. */
   document.querySelectorAll('[data-art]').forEach(el=>{const im=new Image();im.onload=()=>{im.className='photo';im.alt='';el.innerHTML='';el.appendChild(im);};im.src=el.dataset.art;});
