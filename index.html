@@ -181,7 +181,7 @@ background:radial-gradient(circle at 50% 60%,rgba(143,240,226,.35),transparent 5
 
 <script>
 /* Mall wiring. Put each neighbor's address in url and its links light up. Empty url hides the link. */
-const MALL={hallway:'https://outletmall.space',prev:{name:"Rosemary's",url:''},next:{name:'The Singularity Shops',url:''}};
+const MALL={hallway:'https://outletmall.space',prev:{name:"Rosemary's",url:'../rosemary-tarot/store.html'},next:{name:'The Singularity Shops',url:'../singularity-shops/'}};
 (function(){
   const set=(ids,n)=>ids.forEach(id=>{const a=document.getElementById(id);if(n.url)a.href=n.url;else if(id.startsWith('door')){a.removeAttribute('href');}else a.style.display='none';});
   set(['navNext','barNext','doorNext'],MALL.next);set(['barPrev','doorPrev'],MALL.prev);
