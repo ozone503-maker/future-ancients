@@ -1,0 +1,69 @@
+{
+  "note": "Future Ancients catalog. Merch bot fills price and checkout_link (Stripe) per product once Jessie approves prices. printify_draft_id is the unpublished Printify draft in shop 4867886. Empty checkout_link shows Opening soon.",
+  "products": [
+    {
+      "slot": "flagship-tee",
+      "title": "Future Ancients Flagship Tee",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b3229261f3312e91c0a9ebd"
+    },
+    {
+      "slot": "witch-gear-hoodie",
+      "title": "Official Witch Gear Hoodie",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32292f25b9c9123401a4af"
+    },
+    {
+      "slot": "fortune-teller-tee",
+      "title": "Fortune Teller Tee",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b3229376c54c3a7b40a1bfd"
+    },
+    {
+      "slot": "oracle-crewneck",
+      "title": "Oracle Crewneck",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b3229449ea285700404dfe6"
+    },
+    {
+      "slot": "i-read-cards-tote",
+      "title": "I Read Cards Tote",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b322949a2207fd3ec0d5309"
+    },
+    {
+      "slot": "witch-gear-beanie",
+      "title": "Official Witch Gear Beanie",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32294ca2207fd3ec0d530a"
+    },
+    {
+      "slot": "ritual-candle",
+      "title": "Ritual Candle",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b32294f9ea285700404dfe8"
+    },
+    {
+      "slot": "i-read-cards-sticker",
+      "title": "I Read Cards Holo Sticker",
+      "price": "",
+      "checkout_link": "",
+      "fulfillment": "printify",
+      "printify_draft_id": "6b3229531f3312e91c0a9ed4"
+    }
+  ]
+}
